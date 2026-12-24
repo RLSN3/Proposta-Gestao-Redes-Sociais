@@ -527,6 +527,9 @@ section[id]{scroll-margin-top:96px}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i,.htitle .mk img{animation:none}}
+
+/* linha curta do que não está incluso */
+.card .no1{margin:14px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.55)}.card .no1 b{color:rgba(255,255,255,.75);font-weight:600}
 </style>
 </head>
 <body>
@@ -579,7 +582,7 @@ section[id]{scroll-margin-top:96px}
   <p class="tg rv"><span>Planos</span><b>02</b></p>
   <h2 class="h2 rv">O que está incluído em cada plano</h2>
   <div class="sc" id="sc"></div>
-  <div class="note rv"><p>No Básico e no Premium, você envia as fotos e os vídeos. No Estratégico e no 360°, a captação está inclusa.</p><a id="custom" href="#" target="_blank" rel="noopener">Nenhum plano é a sua cara? Montamos o seu <span aria-hidden="true">↗</span></a></div>
+  <div class="note rv"><p>No Básico e no Premium, você envia as fotos e os vídeos. No Estratégico e no 360°, a captação está inclusa.</p></div>
  </div>
 </section>
 
@@ -598,7 +601,6 @@ section[id]{scroll-margin-top:96px}
       <div class="list" role="radiogroup" aria-label="Gestão de anúncios" id="alist"></div>
      </div>
      <p class="inc" id="adsInc" hidden></p>
-     <button type="button" class="lnk" id="adsMore">Ver o que cada nível de anúncios inclui</button>
     </div>
     <div class="tot"><span>Valor original:</span><s id="dOld"></s></div>
     <div class="deal"><span class="gl" aria-hidden="true"></span><p id="dTxt"></p><hr><p class="big"><span>R$</span><strong id="dInt"></strong><em>/mês</em></p><p class="lb" id="dLb"></p><p class="sub" id="dMeta" hidden></p></div>
@@ -606,10 +608,10 @@ section[id]{scroll-margin-top:96px}
    <div class="rv">
     <h3 class="h3">Condições de <em>pagamento</em></h3>
     <div class="pays">
-     <div class="py lift"><div class="h"><span class="t">Mensalidade</span></div><div class="rs"><div><span>Vencimento</span><b class="sm">1º dia útil de cada mês</b></div><div><span>1º pagamento</span><b class="sm">Proporcional aos dias até o fim do mês</b></div><div><span>Outras cidades</span><b class="sm">Pix</b></div><div><span>Clientes locais</span><b class="sm">Pix ou em mãos, se combinado</b></div></div></div>
-     <div class="py lift"><div class="h"><span class="t">Anúncios têm dois valores</span></div><div class="rs"><div><span>Gestão dos anúncios</span><b class="sm">Paga à RLSN</b></div><div><span>Investimento em anúncios</span><b class="sm">Direto à Meta, no cartão da sua conta de anúncios</b></div></div><p class="py-n">O investimento em anúncios não passa pela RLSN. Mínimo recomendado: R$ 600/mês.</p></div>
+     <div class="py lift"><div class="h"><span class="t">Mensalidade</span></div><div class="rs"><div><span>Vencimento</span><b class="sm">1º dia útil de cada mês</b></div><div><span>1º pagamento</span><b class="sm">Proporcional aos dias até o fim do mês</b></div><div><span>Forma</span><b class="sm">Pix (clientes locais: em mãos, se combinado)</b></div></div></div>
+     <div class="py lift"><div class="h"><span class="t">Anúncios têm dois valores</span></div><div class="rs"><div><span>Gestão dos anúncios</span><b class="sm">Paga à RLSN</b></div><div><span>Investimento em anúncios</span><b class="sm">Direto à Meta, no cartão da sua conta de anúncios</b></div></div></div>
     </div>
-    <p class="obs"><span>OBS</span>A condição especial não inclui o valor dos anúncios, Google e artes extras. Responder comentários e mensagens não está incluso e pode ser orçado à parte.</p>
+    <p class="obs"><span>OBS</span>A condição especial não inclui o investimento em anúncios, Google e artes extras. Responder comentários e mensagens é orçado à parte.</p>
    </div>
   </div>
  </div>
@@ -718,12 +720,12 @@ function openDlg(html){dsh.innerHTML='<button type="button" class="x" aria-label
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 function planDlg(k){const p=P[k];openDlg(`<p class="tag">// 0${k+1} · ${p.t}</p><h3 id="dlgT">${p.n}</h3><p class="px">De <s>${brl(p.de)}/mês</s> por <b>${brl(p.s)}/mês</b></p><h4>${p.ib}</h4><ul>${li(p.i)}</ul>${p.e.length?`<h4>Não inclui</h4><ul class="no">${li(p.e)}</ul>`:''}`)}
 function adsDlg(){openDlg(`<p class="tag">// ANÚNCIOS · META ADS</p><h3 id="dlgT">Níveis de anúncios</h3><p class="px">A gestão de anúncios já está inclusa no Estratégico e no 360°. No Básico e no Premium, ela sai mais barata no combo.</p>${A.map(a=>`<div class="lv"><h5>${a.n}${a.hl?'<span>RECOMENDADO</span>':''}</h5><p>${a.d}</p><div class="pp"><span>No combo: <b>${brl(a.c)}/mês</b></span><span>Só anúncios: <b>${brl(a.s)}/mês</b></span></div><p>Investimento na Meta: ${a.r}</p><ul>${li(a.b)}</ul></div>`).join('')}<a class="wa" href="${wa('Olá! Tenho interesse só na gestão de tráfego pago Meta Ads da RLSN. Gostaria de saber qual nível combina comigo.')}" target="_blank" rel="noopener">Quero só os anúncios ↗</a>`)}
-$('#adsMore').onclick=adsDlg;
+if($('#adsMore'))$('#adsMore').onclick=adsDlg;
 
 /* planos */
-$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul>${li(p.b)}</ul><button type="button" class="all" data-pl="${k}">Ver tudo o que inclui</button></article>`).join('');
+$('#sc').innerHTML=P.map((p,k)=>`<article class="card lift rv"><div class="top"><div><p class="tag">// 0${k+1} · ${p.t}</p><h3>${p.n}</h3></div><span class="q">${p.q}</span></div><p class="ds">${p.d}</p><ul>${li(p.b)}</ul>${p.e.length?`<p class="no1"><b>Não inclui:</b> ${p.e.join(", ")}.</p>`:""}</article>`).join('');
 $$('[data-pl]').forEach(b=>b.onclick=()=>planDlg(+b.dataset.pl));
-$('#custom').href=wa('Olá! Vi a proposta de gestão de redes sociais da RLSN e não me identifiquei com nenhum dos planos. Gostaria de montar um plano personalizado.');
+
 
 /* investimento */
 $('#list').innerHTML=P.map((p,k)=>`<button type="button" class="row" role="radio" aria-checked="false" data-p="${k}"><span class="nm"><i aria-hidden="true"></i><span>${p.n}${p.hl?'<span class="rec">RECOMENDADO</span>':''}<small>${p.q}</small></span></span><span class="pr">${brl(p.s)}</span></button>`).join('');
